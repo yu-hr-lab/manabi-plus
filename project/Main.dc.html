@@ -1,0 +1,1078 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>まなびプラス（社内版）</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F6F8}
+a{color:#1D5FA8}a:hover{color:#164A84}
+button{font-family:inherit}
+input,select,textarea{font-family:inherit}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #F5F6F8; font-family: 'Noto Sans JP', system-ui, sans-serif; color: #1B2430; font-size: 15px; line-height: 1.6">
+
+<header style="background: #FFFFFF; border-bottom: 1px solid #E2E5EA; padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<div style="display: flex; align-items: center; gap: 12px">
+<div style="width: 40px; height: 40px; border-radius: 10px; background: #1D5FA8; display: flex; align-items: center; justify-content: center">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7l10-4 10 4-10 4-10-4z"></path><path d="M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9"></path></svg>
+</div>
+<div style="display: flex; flex-direction: column">
+<span style="font-size: 18px; font-weight: 700; line-height: 1.3">まなびプラス</span>
+<span style="font-size: 12px; color: #5A6472; line-height: 1.3">社内版 学習記録・学び合いサイト</span>
+</div>
+</div>
+<div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap">
+<span style="font-size: 12px; color: #164A84; background: #E8F0FA; padding: 4px 10px; border-radius: 999px">試作中／2027年春リリース予定</span>
+<span style="font-size: 12px; color: #8A4108; background: #FBEFE4; padding: 4px 10px; border-radius: 999px">※表示内容はすべてサンプルです</span>
+<a href="#" style="display: inline-flex; align-items: center; gap: 6px; font-size: 14px; text-decoration: none; min-height: 44px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"></path><path d="M10 14L21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg>
+Udemyを開く</a>
+<div style="display: flex; align-items: center; gap: 8px">
+<div style="width: 36px; height: 36px; border-radius: 50%; background: #E8F0FA; color: #1D5FA8; font-weight: 700; display: flex; align-items: center; justify-content: center">山</div>
+<span style="font-size: 14px">山田 太郎</span>
+</div>
+</div>
+</header>
+
+<div style="max-width: 1360px; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+
+<nav aria-label="メインメニュー" style="flex: 1 1 220px; max-width: 260px; background: #FFFFFF; border: 1px solid #E2E5EA; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 4px; box-sizing: border-box">
+<button type="button" onClick="{{ goHome }}" style="{{ navHome }}">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"></path><path d="M5 10v10h14V10"></path></svg>
+<span>ホーム</span></button>
+<button type="button" onClick="{{ goGoal }}" style="{{ navGoal }}">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5"></circle></svg>
+<span>目標と学習計画</span></button>
+<button type="button" onClick="{{ goGroups }}" style="{{ navGroups }}">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"></path><circle cx="17" cy="9" r="2.5"></circle><path d="M17 14c2.6 0 4.5 2 4.5 5"></path></svg>
+<span>仲間とまなぶ</span></button>
+<button type="button" onClick="{{ goRooms }}" style="{{ navRooms }}">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"></rect><path d="M3 9h18"></path><path d="M8 2v4"></path><path d="M16 2v4"></path></svg>
+<span>場所を予約</span></button>
+<button type="button" onClick="{{ goTimeline }}" style="{{ navTimeline }}">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg>
+<span>タイムライン</span></button>
+<button type="button" onClick="{{ goArchive }}" style="{{ navArchive }}">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"></circle><path d="M8.5 14L7 22l5-3 5 3-1.5-8"></path></svg>
+<span>合格アーカイブ</span></button>
+<div style="border-top: 1px solid #E2E5EA; margin-top: 8px; padding: 12px 8px 4px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12px; color: #5A6472">今期の目標</span>
+<span style="font-size: 14px; font-weight: 700">{{ goalName }}</span>
+<span style="font-size: 12px; color: #5A6472">期限 {{ deadlineLabel }}（あと{{ days }}日）</span>
+</div>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h1 style="margin: 0; font-size: 26px; font-weight: 700">こんにちは、山田さん</h1>
+<p style="margin: 0; color: #5A6472">{{ homeLead }}</p>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px">
+<section aria-label="学習ストップウォッチ" style="background: #1B2430; color: #FFFFFF; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 13px; color: #C9D2DE">学習ストップウォッチ</span>
+<span role="timer" style="font-size: 36px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; letter-spacing: 1px">{{ swLabel }}</span>
+<button type="button" onClick="{{ swToggle }}" style="{{ swBtnStyle }}">{{ swBtnLabel }}</button>
+<span style="font-size: 13px; color: #C9D2DE">今日の学習時間 <strong style="color: #FFFFFF">{{ todayLabel }}</strong></span>
+</section>
+<div style="background: #FFFFFF; border: 1px solid #E2E5EA; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; color: #5A6472">今週の学習時間</span>
+<span style="font-size: 28px; font-weight: 700; line-height: 1.2">{{ weekLabel }}</span>
+<div style="height: 8px; background: #E8F0FA; border-radius: 999px; overflow: hidden"><div style="{{ weekBar }}"></div></div>
+<span style="font-size: 13px; color: #3E4753">週の目標 {{ weeklyLabel }}まで <strong style="color: #164A84">{{ remainLabel }}</strong></span>
+<span style="font-size: 12px; color: #1E5E37; font-weight: 700">先週比 {{ diffLabel }}</span>
+</div>
+<div style="background: #FBEFE4; border: 1px solid #F1D3B8; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; color: #8A4108">期限まで</span>
+<span style="font-size: 28px; font-weight: 700; line-height: 1.2; color: #8A4108">あと{{ days }}日</span>
+<span style="font-size: 13px">{{ goalName }}（{{ deadlineLabel }}）</span>
+<div style="border-top: 1px solid #F1D3B8; padding-top: 8px; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 12px; color: #8A4108">次の集まり</span>
+<span style="font-size: 15px; font-weight: 700">11月18日（水）12:15</span>
+<span style="font-size: 13px">生成AI 業務活用グループ（オンライン）・範囲：セクション3〜4</span>
+</div>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<section style="flex: 1 1 420px; min-width: 0; background: #FFFFFF; border: 1px solid #E2E5EA; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap">
+<h2 style="margin: 0; font-size: 17px">今週の学習記録（先週との比較）</h2>
+<button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid #1D5FA8; background: #FFFFFF; color: #1D5FA8; font-weight: 700; cursor: pointer">＋ 学習を記録する</button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<div style="background: #F5F6F8; border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column"><span style="font-size: 12px; color: #5A6472">今週</span><span style="font-weight: 700; font-size: 18px">{{ weekLabel }}</span></div>
+<div style="background: #F5F6F8; border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column"><span style="font-size: 12px; color: #5A6472">先週</span><span style="font-weight: 700; font-size: 18px">{{ lastWeekLabel }}</span></div>
+<div style="background: #E7F4EC; border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column"><span style="font-size: 12px; color: #1E5E37">先週比</span><span style="font-weight: 700; font-size: 18px; color: #1E5E37">{{ diffLabel }}</span></div>
+</div>
+<div style="display: flex; gap: 16px; font-size: 12px; color: #5A6472; align-items: center; flex-wrap: wrap">
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #1D5FA8"></span>今週</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #B9C7D8"></span>先週</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; align-items: end">
+<sc-for list="{{ week }}" as="d" hint-placeholder-count="7">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 4px">
+<div style="display: flex; gap: 3px; align-items: flex-end; height: 120px">
+<div style="{{ d.lastBar }}"></div>
+<div style="{{ d.thisBar }}"></div>
+</div>
+<span style="font-size: 12px; font-weight: 700">{{ d.day }}</span>
+<span style="font-size: 11px; color: #5A6472">{{ d.nums }}</span>
+<span style="{{ d.diffStyle }}">{{ d.diff }}</span>
+</div>
+</sc-for>
+</div>
+<span style="font-size: 12px; color: #5A6472">数字は「先週 / 今週」（分）。Udemyの受講時間と、自分で記録した時間の合計です</span>
+</section>
+
+<section style="flex: 1 1 300px; min-width: 0; background: #FFFFFF; border: 1px solid #E2E5EA; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 17px">参加中のグループ</h2>
+<sc-for list="{{ myGroups }}" as="g" hint-placeholder-count="2">
+<div style="border: 1px solid #E2E5EA; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap">
+<span style="{{ g.kindStyle }}">{{ g.kind }}</span>
+<span style="font-weight: 700">{{ g.theme }}</span>
+</div>
+<span style="font-size: 13px; color: #5A6472">{{ g.meet }}</span>
+</div>
+</sc-for>
+<sc-if value="{{ noGroups }}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; color: #5A6472; font-size: 14px">まだグループに参加していません。「仲間とまなぶ」から探してみましょう。</p>
+</sc-if>
+<button type="button" onClick="{{ goGroups }}" style="align-self: flex-start; min-height: 44px; padding: 0 4px; border: 0; background: transparent; color: #1D5FA8; font-weight: 700; cursor: pointer">グループを探す →</button>
+</section>
+</div>
+
+<section style="background: #FFFFFF; border: 1px solid #E2E5EA; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<h2 style="margin: 0; font-size: 17px">タイムラインの新着</h2>
+<button type="button" onClick="{{ goTimeline }}" style="min-height: 44px; border: 0; background: transparent; color: #1D5FA8; font-weight: 700; cursor: pointer">タイムラインへ →</button>
+</div>
+<sc-for list="{{ latest }}" as="p" hint-placeholder-count="3">
+<div style="display: flex; gap: 12px; align-items: flex-start; padding: 8px 0; border-top: 1px solid #EEF0F3">
+<div style="{{ p.avatar }}">{{ p.initial }}</div>
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+<span style="font-size: 14px"><strong>{{ p.name }}</strong>　<span style="color: #5A6472">{{ p.time }}</span></span>
+<span style="font-size: 14px">{{ p.text }}</span>
+</div>
+</div>
+</sc-for>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{ isGoal }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h1 style="margin: 0; font-size: 26px">目標と学習計画</h1>
+<p style="margin: 0; color: #5A6472">入力は「資格」と「受験日」の2つだけ。必要な勉強時間・おすすめ講座・学習計画はアプリが用意します。</p>
+</div>
+
+<section style="background: #FFFFFF; border: 1px solid #E2E5EA; border-radius: 12px; padding: 24px; display: flex; flex-wrap: wrap; gap: 24px">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="align-self: flex-start; font-size: 12px; font-weight: 700; color: #164A84; background: #E8F0FA; padding: 2px 10px; border-radius: 999px">ステップ1</span>
+<h2 style="margin: 0; font-size: 18px">目標設定（資格と受験日）</h2>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="goal-cert" style="font-size: 13px; font-weight: 700">目指す資格</label>
+<select id="goal-cert" value="{{ cert }}" onChange="{{ onCert }}" style="min-height: 44px; padding: 0 12px; border: 1px solid #CBD2DA; border-radius: 8px; font-size: 15px; background: #FFFFFF">
+<option value="c1">AWS認定 ソリューションアーキテクト アソシエイト</option>
+<option value="c2">応用情報技術者試験</option>
+<option value="c3">ServiceNow認定システム管理者</option>
+</select>
+<span style="font-size: 13px; color: #3E4753">必要な勉強時間：<strong>約{{ reqHours }}時間</strong>　<span style="color: #5A6472">（社内の取得者へのヒアリングをもとにした概算）</span></span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px; flex: 1 1 200px">
+<label for="goal-deadline" style="font-size: 13px; font-weight: 700">受験日（取得目標日）</label>
+<select id="goal-deadline" value="{{ deadline }}" onChange="{{ onDeadline }}" style="min-height: 44px; padding: 0 12px; border: 1px solid #CBD2DA; border-radius: 8px; font-size: 15px; background: #FFFFFF">
+<option value="d1">12月25日（金）</option>
+<option value="d2">1月22日（金）</option>
+<option value="d3">2月19日（金）</option>
+<option value="d4">3月19日（金）</option>
+</select>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; flex: 1 1 200px">
+<span style="font-size: 13px; font-weight: 700">1週間の学習時間（0.5時間刻み）</span>
+<div style="display: flex; align-items: center; gap: 8px">
+<button type="button" onClick="{{ hourDown }}" aria-label="0.5時間減らす" style="width: 44px; height: 44px; border-radius: 8px; border: 1px solid #CBD2DA; background: #FFFFFF; font-size: 20px; cursor: pointer">−</button>
+<span style="min-width: 96px; text-align: center; font-size: 20px; font-weight: 700">{{ weeklyLabel }}</span>
+<button type="button" onClick="{{ hourUp }}" aria-label="0.5時間増やす" style="width: 44px; height: 44px; border-radius: 8px; border: 1px solid #CBD2DA; background: #FFFFFF; font-size: 20px; cursor: pointer">＋</button>
+</div>
+</div>
+</div>
+<div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap">
+<button type="button" onClick="{{ saveGoal }}" style="min-height: 44px; padding: 0 22px; border-radius: 8px; border: 0; background: #1D5FA8; color: #FFFFFF; font-weight: 700; cursor: pointer">この目標で保存する</button>
+<sc-if value="{{ goalSaved }}" hint-placeholder-val="{{ false }}">
+<span role="status" style="font-size: 14px; font-weight: 700; color: #1E5E37">保存しました（サンプル）</span>
+</sc-if>
+</div>
+</div>
+
+<div style="flex: 1 1 300px; min-width: 0; background: #F5F6F8; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-size: 16px">見通し</h3>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div style="background: #FFFFFF; border-radius: 10px; padding: 12px; display: flex; flex-direction: column"><span style="font-size: 12px; color: #5A6472">受験日まで</span><span style="font-weight: 700; font-size: 20px">{{ days }}日（{{ weeks }}週）</span></div>
+<div style="background: #FFFFFF; border-radius: 10px; padding: 12px; display: flex; flex-direction: column"><span style="font-size: 12px; color: #5A6472">確保できる時間</span><span style="font-weight: 700; font-size: 20px">約{{ totalLabel }}時間</span><span style="font-size: 11px; color: #5A6472">{{ weeks }}週 × {{ weeklyLabel }}</span></div>
+</div>
+<div style="background: #FFFFFF; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; color: #5A6472">必要な勉強時間（概算）</span>
+<span style="font-weight: 700">約{{ reqHours }}時間</span>
+<div style="height: 8px; background: #E2E5EA; border-radius: 999px; overflow: hidden"><div style="{{ coverBar }}"></div></div>
+</div>
+<p role="status" style="{{ judgeStyle }}">{{ judgeText }}</p>
+</div>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #E2E5EA; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="align-self: flex-start; font-size: 12px; font-weight: 700; color: #164A84; background: #E8F0FA; padding: 2px 10px; border-radius: 999px">ステップ2</span>
+<h2 style="margin: 0; font-size: 18px">AIが講座を選ぶ</h2>
+<p style="margin: 0; font-size: 14px; color: #5A6472">Udemy Businessの講座から、目標に合った講座と合格に必要な学習項目をAIが順位付けします。</p>
+</div>
+<button type="button" onClick="{{ runAi }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 8px; border: 0; background: #1D5FA8; color: #FFFFFF; font-size: 15px; font-weight: 700; cursor: pointer">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"></path><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"></path></svg>
+{{ aiBtnLabel }}</button>
+</div>
+
+<sc-if value="{{ aiNot }}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; padding: 20px; border: 1px dashed #CBD2DA; border-radius: 10px; color: #5A6472; text-align: center">「おすすめ講座はこちら」を押すと、AIが講座と学習項目を選び、ステップ3の学習計画が組まれます。</p>
+</sc-if>
+
+<sc-if value="{{ aiShown }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 16px">AIが選んだおすすめ講座</h3>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{ aiCourses }}" as="c" hint-placeholder-count="3">
+<li style="border: 1px solid #E2E5EA; border-radius: 10px; padding: 12px 14px; display: flex; gap: 12px; align-items: flex-start">
+<span style="{{ c.rankStyle }}">{{ c.rank }}</span>
+<div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<span style="font-weight: 700; font-size: 14px; line-height: 1.5">{{ c.title }}</span>
+<span style="font-size: 12px; color: #5A6472">評価 <span style="color: #8A4108; font-weight: 700">★{{ c.rating }}</span>・約{{ c.hours }}時間</span>
+<span style="font-size: 13px">{{ c.reason }}</span>
+<a href="#" style="align-self: flex-start; min-height: 32px; display: inline-flex; align-items: center; font-size: 13px; font-weight: 700; text-decoration: none">Udemyで見る →</a>
+</div>
+</li>
+</sc-for>
+</ol>
+</div>
+<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 16px">合格に必要な学習項目 AIランキング（全{{ aiItemCount }}項目）</h3>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; border: 1px solid #E2E5EA; border-radius: 10px; overflow: hidden">
+<sc-for list="{{ aiItems }}" as="it" hint-placeholder-count="8">
+<li style="display: grid; grid-template-columns: 32px 1fr auto; gap: 10px; align-items: center; padding: 10px 14px; border-top: 1px solid #EEF0F3">
+<span style="{{ it.rankStyle }}">{{ it.rank }}</span>
+<div style="display: flex; flex-direction: column; min-width: 0">
+<span style="font-size: 14px; font-weight: 700; line-height: 1.4">{{ it.name }}</span>
+<span style="font-size: 12px; color: #5A6472">{{ it.domain }}</span>
+</div>
+<span style="font-size: 13px; font-weight: 700; color: #164A84">{{ it.hours }}時間</span>
+</li>
+</sc-for>
+</ol>
+</div>
+</div>
+<p style="margin: 0; font-size: 12px; color: #5A6472; background: #F5F6F8; border-radius: 8px; padding: 10px 12px">根拠：{{ aiBasis }}</p>
+</div>
+</sc-if>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #E2E5EA; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="align-self: flex-start; font-size: 12px; font-weight: 700; color: #164A84; background: #E8F0FA; padding: 2px 10px; border-radius: 999px">ステップ3</span>
+<h2 style="margin: 0; font-size: 18px">スケジュールが決まる（学習計画）</h2>
+</div>
+<div style="display: flex; gap: 14px; font-size: 12px; color: #3E4753; flex-wrap: wrap; align-items: center">
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 14px; height: 10px; border-radius: 3px; background: #1D5FA8"></span>学習項目</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 14px; height: 10px; border-radius: 3px; background: #164A84"></span>模擬試験・総仕上げ</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 14px; height: 10px; border-radius: 3px; background: #B4530A"></span>受験日・期限超過</span>
+</div>
+</div>
+
+<sc-if value="{{ aiNot }}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; padding: 20px; border: 1px dashed #CBD2DA; border-radius: 10px; color: #5A6472; text-align: center">ステップ2でAIが学習項目を選ぶと、受験日から逆算した計画がここに組まれます。</p>
+</sc-if>
+
+<sc-if value="{{ aiShown }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px">
+<div style="background: #F5F6F8; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column"><span style="font-size: 12px; color: #5A6472">週ペース</span><span style="font-weight: 700; font-size: 18px">週{{ weeklyLabel }}</span></div>
+<div style="background: #F5F6F8; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column"><span style="font-size: 12px; color: #5A6472">配分の合計</span><span style="font-weight: 700; font-size: 18px">{{ reqHours }}時間</span><span style="font-size: 11px; color: #5A6472">必要な勉強時間と一致</span></div>
+<div style="background: #F5F6F8; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column"><span style="font-size: 12px; color: #5A6472">受験日まで</span><span style="font-weight: 700; font-size: 18px">{{ weeks }}週</span></div>
+<div style="background: #F5F6F8; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column"><span style="font-size: 12px; color: #5A6472">計画の完了予定</span><span style="font-weight: 700; font-size: 18px">{{ planEndLabel }}週</span></div>
+</div>
+<sc-if value="{{ planLate }}" hint-placeholder-val="{{ false }}">
+<p role="status" style="margin: 0; padding: 10px 12px; border-radius: 10px; background: #FBEFE4; color: #8A4108; font-size: 14px; font-weight: 700">このペースでは受験日までに終わりません。ステップ1で週の学習時間を増やしましょう。</p>
+</sc-if>
+<div style="overflow-x: auto">
+<div style="{{ ganttWrap }}">
+<div style="{{ ganttHead }}">
+<span style="font-size: 12px; color: #5A6472">学習項目（AIランキング順）</span>
+<sc-for list="{{ ganttWeeks }}" as="w" hint-placeholder-count="10">
+<span style="{{ w.style }}">{{ w.label }}</span>
+</sc-for>
+</div>
+<sc-for list="{{ gantt }}" as="t" hint-placeholder-count="8">
+<div style="{{ t.rowStyle }}">
+<div style="grid-column: 1 / 2; grid-row: 1; display: flex; flex-direction: column; padding: 4px 0">
+<span style="font-size: 13px; font-weight: 700; line-height: 1.4">{{ t.name }}</span>
+<span style="font-size: 11px; color: #5A6472">{{ t.sub }}</span>
+</div>
+<div style="{{ t.dlCell }}"></div>
+<div style="{{ t.bar }}">{{ t.barText }}</div>
+</div>
+</sc-for>
+<div style="{{ msRow }}">
+<div style="grid-column: 1 / 2; grid-row: 1; display: flex; flex-direction: column; padding: 4px 0">
+<span style="font-size: 13px; font-weight: 700">受験日</span>
+<span style="font-size: 11px; color: #5A6472">{{ deadlineLabel }}</span>
+</div>
+<div style="{{ msBar }}">受験</div>
+</div>
+</div>
+</div>
+<ul style="margin: 0; padding-left: 20px; font-size: 13px; color: #3E4753; display: flex; flex-direction: column; gap: 2px">
+<li>項目はAIランキングの優先度順に進みます</li>
+<li>各項目に配分時間と完了予定週があり、週の学習時間を変えると計画も組み直されます</li>
+<li>最後は「模擬試験・総仕上げ」から受験日へ</li>
+</ul>
+</div>
+</sc-if>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{ isGroups }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h1 style="margin: 0; font-size: 26px">仲間とまなぶ</h1>
+<p style="margin: 0; color: #5A6472">同じ講座を、同じ日程で。期間とゴールを決めて一緒に進めます。</p>
+</div>
+<button type="button" style="min-height: 44px; padding: 0 18px; border-radius: 8px; border: 0; background: #1D5FA8; color: #FFFFFF; font-weight: 700; cursor: pointer">＋ グループを立ち上げる</button>
+</div>
+<div role="group" aria-label="種類で絞り込む" style="display: flex; gap: 8px; flex-wrap: wrap">
+<button type="button" onClick="{{ fAll }}" style="{{ pillAll }}">すべて</button>
+<button type="button" onClick="{{ fOfficial }}" style="{{ pillOfficial }}">公式グループ（人事主催）</button>
+<button type="button" onClick="{{ fFree }}" style="{{ pillFree }}">自由グループ</button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px">
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="4">
+<article style="background: #FFFFFF; border: 1px solid #E2E5EA; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap">
+<span style="{{ g.kindStyle }}">{{ g.kind }}</span>
+<span style="font-size: 12px; color: #5A6472">主催：{{ g.host }}</span>
+</div>
+<h2 style="margin: 0; font-size: 18px; line-height: 1.4">{{ g.theme }}</h2>
+<dl style="margin: 0; display: grid; grid-template-columns: 72px 1fr; gap: 6px 8px; font-size: 13px">
+<dt style="color: #5A6472">講座</dt><dd style="margin: 0">{{ g.course }}</dd>
+<dt style="color: #5A6472">期間</dt><dd style="margin: 0">{{ g.period }}</dd>
+<dt style="color: #5A6472">ゴール</dt><dd style="margin: 0; font-weight: 700">{{ g.goal }}</dd>
+<dt style="color: #5A6472">集まり</dt><dd style="margin: 0">{{ g.meet }}</dd>
+</dl>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; font-size: 13px"><span style="color: #5A6472">参加者</span><span style="font-weight: 700">{{ g.seats }}</span></div>
+<div style="height: 6px; background: #EEF0F3; border-radius: 999px; overflow: hidden"><div style="{{ g.fill }}"></div></div>
+</div>
+<button type="button" onClick="{{ g.toggle }}" style="{{ g.btnStyle }}">{{ g.btnLabel }}</button>
+</article>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isRooms }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h1 style="margin: 0; font-size: 26px">場所を予約</h1>
+<p style="margin: 0; color: #5A6472">勉強会やもくもく会に使える会議室・オープンスペースを予約できます。</p>
+</div>
+<div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap">
+<label for="room-date" style="font-size: 14px; font-weight: 700">日付</label>
+<input id="room-date" type="text" value="11月16日（月）" style="min-height: 44px; padding: 0 12px; border: 1px solid #CBD2DA; border-radius: 8px; font-size: 15px; width: 180px; box-sizing: border-box">
+<span style="font-size: 13px; color: #5A6472">空き枠を押すと選択できます</span>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E2E5EA; border-radius: 12px; padding: 20px; overflow-x: auto">
+<div style="min-width: 860px; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{ rooms }}" as="r" hint-placeholder-count="4">
+<div style="display: grid; grid-template-columns: 180px repeat(10, minmax(0, 1fr)); gap: 6px; align-items: center">
+<div style="display: flex; flex-direction: column">
+<span style="font-weight: 700; font-size: 14px">{{ r.name }}</span>
+<span style="font-size: 12px; color: #5A6472">{{ r.info }}</span>
+</div>
+<sc-for list="{{ r.slots }}" as="s" hint-placeholder-count="10">
+<button type="button" onClick="{{ s.pick }}" disabled="{{ s.booked }}" aria-label="{{ s.aria }}" style="{{ s.style }}">{{ s.label }}</button>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</div>
+<sc-if value="{{ hasSlot }}" hint-placeholder-val="{{ false }}">
+<div style="background: #E8F0FA; border: 1px solid #BFD3EC; border-radius: 12px; padding: 20px; display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 13px; color: #164A84">選択中</span>
+<span style="font-size: 18px; font-weight: 700">{{ slotText }}</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<label for="room-purpose" style="font-size: 13px; font-weight: 700">使いみち</label>
+<select id="room-purpose" style="min-height: 44px; padding: 0 12px; border: 1px solid #CBD2DA; border-radius: 8px; font-size: 15px; background: #FFFFFF">
+<option>学習グループの集まり</option>
+<option>もくもく会（各自で学習）</option>
+<option>合格者による勉強会</option>
+</select>
+</div>
+<button type="button" onClick="{{ reserve }}" style="min-height: 44px; padding: 0 22px; border-radius: 8px; border: 0; background: #1D5FA8; color: #FFFFFF; font-weight: 700; cursor: pointer">この枠を予約する</button>
+</div>
+</sc-if>
+<sc-if value="{{ hasReserved }}" hint-placeholder-val="{{ false }}">
+<p role="status" style="margin: 0; padding: 14px 16px; background: #E7F4EC; border: 1px solid #B9DEC6; border-radius: 10px; color: #1E5E37; font-weight: 700">{{ reservedMsg }}</p>
+</sc-if>
+<p style="margin: 0; font-size: 12px; color: #5A6472">参加は任意です。業務時間外に開催する場合は、所定のルールに沿って申請してください。</p>
+</div>
+</sc-if>
+
+<sc-if value="{{ isTimeline }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h1 style="margin: 0; font-size: 26px">タイムライン</h1>
+<p style="margin: 0; color: #5A6472">気軽にひとこと。小さな学びも、つまずきも、みんなで盛り上げましょう。</p>
+</div>
+<span style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #1E5E37; font-weight: 700"><span style="width: 10px; height: 10px; border-radius: 50%; background: #2E8B57"></span>いま12人がオンライン</span>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch">
+<div role="tablist" aria-label="チャンネル" style="flex: 1 1 200px; max-width: 240px; background: #FFFFFF; border: 1px solid #E2E5EA; border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 4px; box-sizing: border-box">
+<span style="font-size: 12px; color: #5A6472; padding: 4px 8px">チャンネル</span>
+<sc-for list="{{ channels }}" as="c" hint-placeholder-count="4">
+<button type="button" role="tab" onClick="{{ c.pick }}" style="{{ c.style }}">
+<span># {{ c.name }}</span>
+<span style="{{ c.badgeStyle }}">{{ c.badge }}</span>
+</button>
+</sc-for>
+</div>
+
+<section style="flex: 999 1 520px; min-width: 0; background: #FFFFFF; border: 1px solid #E2E5EA; border-radius: 12px; display: flex; flex-direction: column; overflow: hidden">
+<div style="padding: 14px 20px; border-bottom: 1px solid #E2E5EA; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap">
+<div style="display: flex; flex-direction: column">
+<span style="font-weight: 700; font-size: 16px"># {{ chName }}</span>
+<span style="font-size: 12px; color: #5A6472">{{ chDesc }}</span>
+</div>
+<div style="display: flex; align-items: center">
+<div style="width: 30px; height: 30px; border-radius: 50%; background: #E8F0FA; color: #164A84; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 2px solid #FFFFFF">佐</div>
+<div style="width: 30px; height: 30px; border-radius: 50%; background: #FBEFE4; color: #8A4108; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 2px solid #FFFFFF; margin-left: -8px">鈴</div>
+<div style="width: 30px; height: 30px; border-radius: 50%; background: #E7F4EC; color: #1E5E37; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 2px solid #FFFFFF; margin-left: -8px">田</div>
+<div style="width: 30px; height: 30px; border-radius: 50%; background: #EFE8F7; color: #5B3A8C; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 2px solid #FFFFFF; margin-left: -8px">高</div>
+<span style="font-size: 12px; color: #5A6472; margin-left: 8px">{{ chMembers }}</span>
+</div>
+</div>
+
+<div style="background: #F2F5F9; padding: 16px 20px; display: flex; flex-direction: column; gap: 14px; height: 600px; overflow-y: auto; box-sizing: border-box">
+<div style="display: flex; align-items: center; gap: 10px; color: #5A6472; font-size: 12px">
+<span style="flex: 1 1 auto; height: 1px; background: #D6DCE4"></span>今日 11月14日（土）<span style="flex: 1 1 auto; height: 1px; background: #D6DCE4"></span>
+</div>
+<sc-for list="{{ messages }}" as="m" hint-placeholder-count="6">
+<div style="display: flex; flex-direction: column">
+
+<sc-if value="{{ m.isEvent }}" hint-placeholder-val="{{ false }}">
+<div style="align-self: center; max-width: 560px; background: #FFF6EC; border: 1px solid #F1D3B8; border-radius: 14px; padding: 12px 18px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center">
+<div style="display: flex; align-items: center; gap: 8px; color: #8A4108; font-weight: 700">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"></path><path d="M12 17v4"></path><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"></path><path d="M17 5h3v2a3 3 0 0 1-3 3"></path><path d="M7 5H4v2a3 3 0 0 0 3 3"></path></svg>
+<span>{{ m.text }}</span>
+</div>
+<span style="font-size: 12px; color: #8A4108">{{ m.time }}</span>
+<div style="display: flex; gap: 6px; flex-wrap: wrap; justify-content: center">
+<sc-for list="{{ m.reacts }}" as="r" hint-placeholder-count="2">
+<button type="button" onClick="{{ r.toggle }}" style="{{ r.style }}">{{ r.label }}</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ m.isOther }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; gap: 10px; align-items: flex-start; max-width: 80%">
+<div style="{{ m.avatar }}">{{ m.initial }}</div>
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap">
+<span style="font-weight: 700; font-size: 14px">{{ m.name }}</span>
+<span style="font-size: 12px; color: #5A6472">{{ m.dept }}・{{ m.time }}</span>
+</div>
+<sc-if value="{{ m.isLearn }}" hint-placeholder-val="{{ false }}">
+<div style="background: #FFFFFF; border: 1px solid #BFD3EC; border-radius: 4px 14px 14px 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px">
+<span style="align-self: flex-start; font-size: 11px; font-weight: 700; color: #164A84; background: #E8F0FA; padding: 1px 8px; border-radius: 999px">今日の学び</span>
+<dl style="margin: 0; display: grid; grid-template-columns: 96px 1fr; gap: 2px 8px; font-size: 14px">
+<dt style="color: #5A6472">講座</dt><dd style="margin: 0">{{ m.course }}</dd>
+<dt style="color: #5A6472">一番の学び</dt><dd style="margin: 0; font-weight: 700">{{ m.learn }}</dd>
+<dt style="color: #5A6472">使い道</dt><dd style="margin: 0">{{ m.use }}</dd>
+</dl>
+</div>
+</sc-if>
+<sc-if value="{{ m.isPlain }}" hint-placeholder-val="{{ true }}">
+<div style="background: #FFFFFF; border: 1px solid #E2E5EA; border-radius: 4px 14px 14px 14px; padding: 10px 14px; font-size: 14px">{{ m.text }}</div>
+</sc-if>
+<div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center">
+<sc-for list="{{ m.reacts }}" as="r" hint-placeholder-count="2">
+<button type="button" onClick="{{ r.toggle }}" style="{{ r.style }}">{{ r.label }}</button>
+</sc-for>
+<sc-if value="{{ m.hasReplies }}" hint-placeholder-val="{{ false }}">
+<button type="button" style="min-height: 32px; padding: 0 10px; border: 0; background: transparent; color: #1D5FA8; font-size: 13px; font-weight: 700; cursor: pointer">返信 {{ m.replies }}件</button>
+</sc-if>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ m.isMe }}" hint-placeholder-val="{{ false }}">
+<div style="align-self: flex-end; max-width: 75%; display: flex; flex-direction: column; align-items: flex-end; gap: 4px">
+<span style="font-size: 12px; color: #5A6472">{{ m.time }}</span>
+<div style="background: #1D5FA8; color: #FFFFFF; border-radius: 14px 4px 14px 14px; padding: 10px 14px; font-size: 14px">{{ m.text }}</div>
+<div style="display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end">
+<sc-for list="{{ m.reacts }}" as="r" hint-placeholder-count="1">
+<button type="button" onClick="{{ r.toggle }}" style="{{ r.style }}">{{ r.label }}</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+</div>
+</sc-for>
+<div style="display: flex; align-items: center; gap: 8px; color: #5A6472; font-size: 13px">
+<span style="display: inline-flex; gap: 3px"><span style="width: 6px; height: 6px; border-radius: 50%; background: #8A96A6"></span><span style="width: 6px; height: 6px; border-radius: 50%; background: #8A96A6"></span><span style="width: 6px; height: 6px; border-radius: 50%; background: #8A96A6"></span></span>
+{{ typing }}
+</div>
+</div>
+
+<div style="border-top: 1px solid #E2E5EA; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<button type="button" onClick="{{ tplLearn }}" style="min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid #BFD3EC; background: #E8F0FA; color: #164A84; font-size: 13px; font-weight: 700; cursor: pointer">今日の学びを3行で</button>
+<button type="button" onClick="{{ tplHelp }}" style="min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid #CBD2DA; background: #FFFFFF; color: #3E4753; font-size: 13px; cursor: pointer">ここで詰まってます</button>
+<button type="button" onClick="{{ tplDone }}" style="min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid #CBD2DA; background: #FFFFFF; color: #3E4753; font-size: 13px; cursor: pointer">今日はここまで完了</button>
+</div>
+<div style="display: flex; gap: 8px">
+<label for="chat-input" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">メッセージ</label>
+<input id="chat-input" type="text" value="{{ draft }}" onChange="{{ onDraft }}" placeholder="# {{ chName }} にメッセージを送る" style="flex: 1 1 auto; min-width: 0; min-height: 44px; padding: 0 14px; border: 1px solid #CBD2DA; border-radius: 999px; font-size: 14px; box-sizing: border-box">
+<button type="button" onClick="{{ send }}" style="min-height: 44px; padding: 0 20px; border-radius: 999px; border: 0; background: #1D5FA8; color: #FFFFFF; font-weight: 700; cursor: pointer">送信</button>
+</div>
+<span style="font-size: 12px; color: #5A6472">お客様名・案件名など社外秘の情報は書かないでください</span>
+</div>
+</section>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isArchive }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h1 style="margin: 0; font-size: 26px">合格アーカイブ</h1>
+<p style="margin: 0; color: #5A6472">先輩の合格記、使った講座、合格までのスケジュール。うまくいかなかった体験談も載せています。</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<div style="flex: 1 1 300px; max-width: 380px; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{ archives }}" as="a" hint-placeholder-count="3">
+<button type="button" onClick="{{ a.pick }}" style="{{ a.cardStyle }}">
+<div style="{{ a.photo }}">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"></path></svg>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<span style="{{ a.tagStyle }}">{{ a.tag }}</span>
+<span style="font-weight: 700; font-size: 14px; line-height: 1.4">{{ a.title }}</span>
+<span style="font-size: 12px; color: #5A6472">{{ a.name }}</span>
+</div>
+</button>
+</sc-for>
+</div>
+
+<section style="flex: 999 1 460px; min-width: 0; background: #FFFFFF; border: 1px solid #E2E5EA; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap">
+<figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 6px">
+<div style="{{ sel.photoLarge }}">
+<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"></path></svg>
+</div>
+<figcaption style="font-size: 11px; color: #5A6472">顔写真（本人同意のうえ掲載）</figcaption>
+</figure>
+<div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<span style="{{ sel.tagStyle }}">{{ sel.tag }}</span>
+<h2 style="margin: 0; font-size: 22px; line-height: 1.4">{{ sel.title }}</h2>
+<span style="font-size: 15px; font-weight: 700">{{ sel.name }}<span style="font-weight: 400; color: #5A6472; font-size: 13px">　{{ sel.role }}</span></span>
+<p style="margin: 0; font-size: 14px; background: #F5F6F8; border-radius: 10px; padding: 12px 14px">{{ sel.intro }}</p>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+<div style="background: #F5F6F8; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column"><span style="font-size: 12px; color: #5A6472">学習期間</span><span style="font-weight: 700">{{ sel.span }}</span></div>
+<div style="background: #F5F6F8; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column"><span style="font-size: 12px; color: #5A6472">総学習時間</span><span style="font-weight: 700">{{ sel.hours }}</span></div>
+<div style="background: #F5F6F8; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column"><span style="font-size: 12px; color: #5A6472">1日の平均</span><span style="font-weight: 700">{{ sel.daily }}</span></div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 16px">使った講座</h3>
+<sc-for list="{{ sel.courses }}" as="c" hint-placeholder-count="3">
+<div style="border: 1px solid #E2E5EA; border-radius: 10px; padding: 12px 14px; display: flex; gap: 14px; align-items: flex-start; flex-wrap: wrap">
+<div style="width: 64px; height: 40px; flex: 0 0 64px; border-radius: 6px; background: #1B2430; color: #FFFFFF; display: flex; align-items: center; justify-content: center">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
+</div>
+<div style="flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap">
+<span style="{{ c.roleStyle }}">{{ c.role }}</span>
+<span style="font-weight: 700; font-size: 14px">{{ c.title }}</span>
+</div>
+<span style="font-size: 13px; color: #5A6472">受講時間 {{ c.time }}・役立ち度 <span style="color: #8A4108; letter-spacing: 1px">{{ c.stars }}</span></span>
+<span style="font-size: 13px">{{ c.comment }}</span>
+</div>
+<a href="#" style="min-height: 44px; display: inline-flex; align-items: center; font-size: 13px; font-weight: 700; text-decoration: none">Udemyで見る →</a>
+</div>
+</sc-for>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 16px">合格までのスケジュール</h3>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
+<sc-for list="{{ sel.steps }}" as="st" hint-placeholder-count="4">
+<li style="display: grid; grid-template-columns: 110px 20px 1fr; gap: 10px; align-items: start; padding-bottom: 14px">
+<span style="font-size: 13px; font-weight: 700; color: #1D5FA8">{{ st.when }}</span>
+<span style="width: 12px; height: 12px; margin-top: 5px; border-radius: 50%; background: #1D5FA8"></span>
+<span style="font-size: 14px">{{ st.what }}</span>
+</li>
+</sc-for>
+</ol>
+</div>
+<div style="background: #FBEFE4; border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 13px; font-weight: 700; color: #8A4108">これから受ける人へ</span>
+<span style="font-size: 14px">{{ sel.tip }}</span>
+</div>
+<div style="display: flex; gap: 12px; flex-wrap: wrap">
+<button type="button" onClick="{{ copyPlan }}" style="min-height: 44px; padding: 0 18px; border-radius: 8px; border: 0; background: #1D5FA8; color: #FFFFFF; font-weight: 700; cursor: pointer">このスケジュールを自分の計画にコピー</button>
+<button type="button" style="min-height: 44px; padding: 0 18px; border-radius: 8px; border: 1px solid #1D5FA8; background: #FFFFFF; color: #1D5FA8; font-weight: 700; cursor: pointer">この人に質問する</button>
+</div>
+<sc-if value="{{ copied }}" hint-placeholder-val="{{ false }}">
+<p role="status" style="margin: 0; font-size: 14px; font-weight: 700; color: #1E5E37">「目標と学習計画」にコピーしました（サンプル）</p>
+</sc-if>
+</section>
+</div>
+</div>
+</sc-if>
+
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      tab: 'home', joined: { g2: true }, filter: 'all', slot: null, reserved: '',
+      arc: 'a1', copied: false,
+      cert: 'c1', deadline: 'd2', weekly: 6, goalSaved: false, aiShown: false,
+      swRunning: false, swStart: 0, swAcc: 0,
+      channel: 'all', reacted: {}, draft: '', sent: {}
+    };
+  }
+  componentDidMount() {
+    var self = this;
+    this.timer = setInterval(function () { if (self.state && self.state.swRunning) self.forceUpdate(); }, 1000);
+  }
+  componentWillUnmount() { if (this.timer) clearInterval(this.timer); }
+  renderVals() {
+    var s = this.state || {};
+    var self = this;
+    var tab = s.tab || 'home';
+    var joined = s.joined || {};
+    var reacted = s.reacted || {};
+    var sent = s.sent || {};
+
+    function set(o) { self.setState(o); }
+    function nav(id) {
+      var on = tab === id;
+      return 'display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: 8px; cursor: pointer; font-size: 15px; text-align: left; ' +
+        (on ? 'background: #E8F0FA; color: #164A84; font-weight: 700;' : 'background: transparent; color: #1B2430; font-weight: 500;');
+    }
+    function go(id) { return function () { set({ tab: id }); }; }
+    function pillStyle(on) {
+      return 'min-height: 44px; padding: 0 16px; border-radius: 999px; cursor: pointer; font-size: 14px; ' +
+        (on ? 'background: #1B2430; color: #FFFFFF; border: 1px solid #1B2430; font-weight: 700;' : 'background: #FFFFFF; color: #1B2430; border: 1px solid #CBD2DA;');
+    }
+    var officialStyle = 'font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: #E8F0FA; color: #164A84;';
+    var freeStyle = 'font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: #EEF0F3; color: #3E4753;';
+
+    // 目標（ステップ1）
+    var today = new Date(2026, 10, 14);
+    var deadlines = { d1: { label: '12月25日（金）', date: new Date(2026, 11, 25) }, d2: { label: '1月22日（金）', date: new Date(2027, 0, 22) }, d3: { label: '2月19日（金）', date: new Date(2027, 1, 19) }, d4: { label: '3月19日（金）', date: new Date(2027, 2, 19) } };
+    var dl = deadlines[s.deadline] || deadlines.d2;
+    var days = Math.round((dl.date - today) / 86400000);
+    var weeks = Math.round(days / 7);
+    var weekly = s.weekly || 6;
+    function fmtH(h) { return (Math.round(h * 10) / 10).toString(); }
+    var certs = {
+      c1: { name: 'AWS認定 ソリューションアーキテクト アソシエイト', req: 60,
+        basis: 'AWS公式試験ガイドの出題割合（セキュアな設計30%／レジリエントな設計26%／高パフォーマンス24%／コスト最適化20%）と頻出度をもとにAIが優先順位付け。講座は評価・時間などから選定されます。',
+        courses: [
+          { title: 'AWS認定ソリューションアーキテクト アソシエイト試験対策講座', rating: '4.7', hours: 27, reason: '出題4分野をすべて網羅。図解が多く、初学者でも全体像をつかめる' },
+          { title: 'AWS認定 模擬試験問題集（6回分）', rating: '4.6', hours: 18, reason: '本番に近い難易度。仕上げの模擬試験に使う' },
+          { title: 'ゼロから学ぶネットワーク基礎', rating: '4.5', hours: 6, reason: '最大分野「セキュアな設計」の前提になるVPC・ネットワークを補強' }
+        ],
+        items: [
+          ['IAM・アクセス管理', 'セキュアな設計（30%）', 9], ['VPC・ネットワークセキュリティ', 'セキュアな設計（30%）', 9],
+          ['高可用性・マルチAZ構成', 'レジリエントな設計（26%）', 8], ['疎結合アーキテクチャ（SQS・SNSなど）', 'レジリエントな設計（26%）', 6],
+          ['ストレージ・データベースの選び方', '高パフォーマンス（24%）', 7], ['コンピューティングとスケーリング', '高パフォーマンス（24%）', 6],
+          ['料金モデルとコスト最適化', 'コスト最適化（20%）', 5], ['模擬試験・総仕上げ', '全分野', 10]
+        ] },
+      c2: { name: '応用情報技術者試験', req: 150,
+        basis: 'IPAの試験要綱（午前の出題分野、午後の必須・選択問題）と過去問の頻出度をもとにAIが優先順位付け。講座は評価・時間などから選定されます。',
+        courses: [
+          { title: '応用情報技術者試験 対策講座', rating: '4.5', hours: 40, reason: '範囲の広い午前分野の全体像を短時間でつかめる' },
+          { title: '午後問題 解き方トレーニング', rating: '4.6', hours: 25, reason: '社内合格者の評価が高い。解く順番と時間配分が身につく' }
+        ],
+        items: [
+          ['テクノロジ系の基礎', '午前', 30], ['情報セキュリティ', '午後・必須問題', 20], ['ネットワーク', '午後・選択問題', 15], ['データベース', '午後・選択問題', 15],
+          ['マネジメント系・ストラテジ系', '午前', 18], ['プロジェクトマネジメント', '午後・選択問題', 12], ['午後問題の解き方演習', '午後 全般', 20], ['過去問・総仕上げ', '全分野', 20]
+        ] },
+      c3: { name: 'ServiceNow認定システム管理者', req: 45,
+        basis: '公式の試験ブループリント（出題分野と配分）と、社内合格者が挙げた頻出テーマをもとにAIが優先順位付け。講座は評価・時間などから選定されます。',
+        courses: [
+          { title: 'ServiceNow認定システム管理者 試験対策講座', rating: '4.7', hours: 24, reason: '試験範囲がきれいに整理されていて、ハンズオンも充実' },
+          { title: 'ServiceNow 模擬試験問題集', rating: '4.4', hours: 10, reason: '出題のクセに慣れる仕上げ用' }
+        ],
+        items: [
+          ['テーブルとデータ構造', '頻出', 7], ['ユーザー・ロール・アクセス制御', '頻出', 7], ['フロー・ビジネスルールによる自動化', '頻出', 7], ['フォームとリストの設定', '基本', 6],
+          ['プラットフォームの画面と操作', '基本', 5], ['サービスカタログとナレッジ', '基本', 5], ['データのインポート', '基本', 3], ['模擬試験・総仕上げ', '全分野', 5]
+        ] }
+    };
+    var cert = certs[s.cert] || certs.c1;
+    var req = cert.req;
+    var total = weeks * weekly;
+    var cover = Math.min(100, Math.round(total / req * 100));
+    var enough = total >= req;
+    var judgeText = enough ? '【足りる】確保できる約' + fmtH(total) + '時間が、必要な勉強時間（約' + req + '時間）に届いています。このペースで進めましょう。' : '【足りない】あと約' + fmtH(req - total) + '時間足りません。週の学習時間を増やすか、受験日を見直しましょう。';
+    var judgeStyle = 'margin: 0; font-size: 14px; font-weight: 700; padding: 10px 12px; border-radius: 10px; ' + (enough ? 'background: #E7F4EC; color: #1E5E37;' : 'background: #FBEFE4; color: #8A4108;');
+
+    // AIの選定（ステップ2）
+    var aiShown = !!s.aiShown;
+    function rankStyle(i, size) { return 'width: ' + size + 'px; height: ' + size + 'px; flex: 0 0 ' + size + 'px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; ' + (i < 3 ? 'background: #1D5FA8; color: #FFFFFF;' : 'background: #EEF0F3; color: #3E4753;'); }
+    var aiCourses = cert.courses.map(function (c, i) { return { rank: i + 1, title: c.title, rating: c.rating, hours: c.hours, reason: c.reason, rankStyle: rankStyle(i, 32) }; });
+    var aiItems = cert.items.map(function (it, i) { return { rank: i + 1, name: it[0], domain: it[1], hours: it[2], rankStyle: rankStyle(i, 28) }; });
+
+    // 学習計画（ステップ3）：来週月曜から週ごとに配分
+    var needed = Math.ceil(req / weekly);
+    var cols = Math.min(Math.max(weeks, needed), 30);
+    function wkLabel(i) { var d = new Date(2026, 10, 16 + i * 7); return (d.getMonth() + 1) + '/' + d.getDate(); }
+    var gridCols = 'display: grid; grid-template-columns: 230px repeat(' + cols + ', minmax(0, 1fr)); gap: 4px; ';
+    var ganttWeeks = [];
+    for (var wi = 0; wi < cols; wi++) {
+      var isDl = wi === weeks - 1, over = wi >= weeks;
+      ganttWeeks.push({ label: wkLabel(wi), style: 'font-size: 11px; text-align: center; padding: 4px 0; border-radius: 6px; ' + (isDl ? 'background: #B4530A; color: #FFFFFF; font-weight: 700;' : over ? 'color: #8A4108;' : 'color: #5A6472;') });
+    }
+    var dlCell = 'grid-column: ' + (weeks + 1) + ' / ' + (weeks + 2) + '; grid-row: 1; align-self: stretch; background: #FBEFE4;';
+    var cum = 0, planEnd = 0;
+    var gantt = cert.items.map(function (it, i) {
+      var h = it[2];
+      var s0 = Math.floor(cum / weekly + 1e-9) + 1;
+      cum += h;
+      var e0 = Math.ceil(cum / weekly - 1e-9);
+      planEnd = e0;
+      var st = Math.min(s0, cols), en = Math.min(e0, cols);
+      var late = e0 > weeks;
+      var last = i === cert.items.length - 1;
+      var look = late ? 'background: #B4530A; color: #FFFFFF;' : last ? 'background: #164A84; color: #FFFFFF;' : 'background: #1D5FA8; color: #FFFFFF;';
+      return {
+        name: (i + 1) + '. ' + it[0], sub: h + '時間・完了予定 ' + wkLabel(e0 - 1) + '週', barText: h + 'h',
+        rowStyle: gridCols + 'align-items: center; min-height: 44px; border-top: 1px solid #EEF0F3;',
+        dlCell: dlCell,
+        bar: 'grid-column: ' + (st + 1) + ' / ' + (en + 2) + '; grid-row: 1; height: 28px; box-sizing: border-box; border-radius: 6px; font-size: 12px; font-weight: 700; display: flex; align-items: center; padding: 0 8px; white-space: nowrap; overflow: hidden; position: relative; ' + look
+      };
+    });
+
+    // グループ
+    var baseGroups = [
+      { id: 'g1', kind: '公式', host: '人事部（伴走：佐藤さん）', theme: 'AWS認定 ソリューションアーキテクト アソシエイト', course: 'AWS認定ソリューションアーキテクト アソシエイト試験対策講座', period: '12月1日〜1月9日（6週間）', goal: '1月22日に受験', meet: '毎週水曜 12:15〜12:45（オンライン）', now: 4, cap: 6 },
+      { id: 'g2', kind: '公式', host: '人事部', theme: '生成AI 業務活用グループ', course: '生成AIを使った業務効率化 入門講座', period: '11月4日〜11月27日（4週間）', goal: '11月30日の社内発表会で事例を発表', meet: '毎週水曜 12:15〜12:45（オンライン）', now: 5, cap: 8 },
+      { id: 'g3', kind: '自由', host: '鈴木さん（コンサルタント）', theme: '応用情報技術者試験 春期合格をめざす会', course: '応用情報技術者試験 対策講座', period: '1月6日〜4月10日（14週間）', goal: '春期試験で合格', meet: '隔週木曜 19:00〜20:00（会議室B）', now: 2, cap: 6 },
+      { id: 'g4', kind: '自由', host: '高橋さん（エンジニア）', theme: 'ServiceNow認定システム管理者 もくもく会', course: 'ServiceNow認定システム管理者 試験対策講座', period: '12月8日〜1月30日（8週間）', goal: '2月中に受験', meet: '毎週月曜 18:00〜19:00（オープンスペース）', now: 3, cap: 5 }
+    ];
+    var groupsAll = baseGroups.map(function (g) {
+      var j = !!joined[g.id];
+      var n = g.now + (j ? 1 : 0);
+      var pct = Math.round(n / g.cap * 100);
+      return {
+        kind: g.kind, host: g.host, theme: g.theme, course: g.course, period: g.period, goal: g.goal, meet: g.meet,
+        kindStyle: g.kind === '公式' ? officialStyle : freeStyle,
+        seats: n + ' / ' + g.cap + '名',
+        fill: 'width: ' + pct + '%; height: 6px; border-radius: 999px; background: ' + (j ? '#1D5FA8' : '#7A93B3') + ';',
+        btnLabel: j ? '参加中（押すと取り消し）' : 'このグループに参加する',
+        btnStyle: 'min-height: 44px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 14px; ' + (j ? 'background: #E8F0FA; color: #164A84; border: 1px solid #BFD3EC;' : 'background: #1D5FA8; color: #FFFFFF; border: 1px solid #1D5FA8;'),
+        toggle: function () { var nj = Object.assign({}, joined); nj[g.id] = !j; set({ joined: nj }); },
+        isJoined: j, official: g.kind === '公式'
+      };
+    });
+    var f = s.filter || 'all';
+    var groups = groupsAll.filter(function (g) { return f === 'all' || (f === 'official' ? g.official : !g.official); });
+    var myGroups = groupsAll.filter(function (g) { return g.isJoined; });
+
+    // 週の学習記録（先週 / 今週）
+    // 学習ストップウォッチ（今日＝土曜）
+    var running = !!s.swRunning;
+    var elapsed = (s.swAcc || 0) + (running ? Math.floor((Date.now() - (s.swStart || Date.now())) / 1000) : 0);
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    var swLabel = pad(Math.floor(elapsed / 3600)) + ':' + pad(Math.floor(elapsed / 60) % 60) + ':' + pad(elapsed % 60);
+    var swToggle = function () { if (running) set({ swRunning: false, swAcc: elapsed }); else set({ swRunning: true, swStart: Date.now() }); };
+    var extraMin = Math.floor(elapsed / 60);
+    function fmtMin(m) { var h = Math.floor(m / 60), r = m % 60; return h ? h + '時間' + (r ? r + '分' : '') : r + '分'; }
+    var todayMin = 40 + extraMin;
+    var weekMin = 250 + extraMin, lastWeekMin = 170, goalMin = Math.round(weekly * 60);
+    var remainLabel = weekMin >= goalMin ? '目標達成！' : 'あと' + fmtMin(goalMin - weekMin);
+    var dm = weekMin - lastWeekMin;
+    var diffLabel = (dm >= 0 ? '＋' : '−') + fmtMin(Math.abs(dm)) + '（' + (dm >= 0 ? '＋' : '−') + Math.round(Math.abs(dm) / lastWeekMin * 100) + '%）';
+    var homeLead = '先週より' + fmtMin(Math.abs(dm)) + (dm >= 0 ? '多く学習しています。この調子です。' : '少なめです。今日は少しだけ進めてみましょう。');
+    var mins = [['月', 30, 50], ['火', 20, 35], ['水', 35, 60], ['木', 25, 40], ['金', 15, 25], ['土', 45, todayMin], ['日', 0, 0]];
+    var week = mins.map(function (m) {
+      var hl = Math.max(4, Math.min(120, Math.round(m[1] / 60 * 110)));
+      var ht = Math.max(4, Math.min(120, Math.round(m[2] / 60 * 110)));
+      var d = m[2] - m[1];
+      var dtxt = d > 0 ? '＋' + d : d < 0 ? '−' + (-d) : '±0';
+      var dcol = d > 0 ? '#1E5E37' : d < 0 ? '#8A4108' : '#5A6472';
+      return {
+        day: m[0], nums: m[1] + ' / ' + m[2], diff: dtxt,
+        diffStyle: 'font-size: 11px; font-weight: 700; color: ' + dcol + ';',
+        lastBar: 'width: 14px; height: ' + hl + 'px; border-radius: 4px 4px 1px 1px; background: ' + (m[1] > 0 ? '#B9C7D8' : '#E2E5EA') + ';',
+        thisBar: 'width: 14px; height: ' + ht + 'px; border-radius: 4px 4px 1px 1px; background: ' + (m[2] > 0 ? '#1D5FA8' : '#E2E5EA') + ';'
+      };
+    });
+
+    // 場所の予約
+    var roomDefs = [
+      { id: 'r1', name: '会議室A', info: '本社8階・6名' },
+      { id: 'r2', name: '会議室B', info: '本社8階・10名' },
+      { id: 'r3', name: 'オープンスペース', info: '本社7階 窓側・12席' },
+      { id: 'r4', name: 'オンライン（Teams）', info: '人数制限なし' }
+    ];
+    var booked = { 'r1-12': 1, 'r1-13': 1, 'r1-16': 1, 'r2-10': 1, 'r2-14': 1, 'r2-15': 1, 'r3-12': 1, 'r3-18': 1, 'r4-12': 1 };
+    var hours = [10, 11, 12, 13, 14, 15, 16, 17, 18, 19];
+    var rooms = roomDefs.map(function (r) {
+      return {
+        name: r.name, info: r.info,
+        slots: hours.map(function (h) {
+          var key = r.id + '-' + h;
+          var isB = !!booked[key];
+          var isSel = s.slot === key;
+          return {
+            label: isB ? '予約済' : h + ':00', booked: isB,
+            aria: r.name + ' ' + h + '時から' + (isB ? '（予約済み）' : ''),
+            style: 'min-height: 44px; border-radius: 6px; font-size: 13px; padding: 0 2px; ' +
+              (isB ? 'background: #EEF0F3; color: #5A6472; border: 1px solid #EEF0F3; cursor: not-allowed;' :
+                isSel ? 'background: #1D5FA8; color: #FFFFFF; border: 1px solid #1D5FA8; font-weight: 700; cursor: pointer;' :
+                  'background: #FFFFFF; color: #1B2430; border: 1px solid #CBD2DA; cursor: pointer;'),
+            pick: function () { if (!isB) set({ slot: key, reserved: '' }); }
+          };
+        })
+      };
+    });
+    var slotText = '';
+    if (s.slot) {
+      var parts = s.slot.split('-');
+      var rd = roomDefs.filter(function (r) { return r.id === parts[0]; })[0];
+      var hh = parseInt(parts[1], 10);
+      slotText = '11月16日（月） ' + rd.name + '　' + hh + ':00〜' + (hh + 1) + ':00';
+    }
+
+    // タイムライン（チャット）
+    var people = {
+      sato: { name: '佐藤 花子', dept: 'クラウド推進部', initial: '佐', bg: '#E8F0FA', fg: '#164A84' },
+      suzuki: { name: '鈴木 一郎', dept: 'コンサルティング部', initial: '鈴', bg: '#FBEFE4', fg: '#8A4108' },
+      tanaka: { name: '田中 美咲', dept: '管理部', initial: '田', bg: '#E7F4EC', fg: '#1E5E37' },
+      takahashi: { name: '高橋 健', dept: 'エンジニアリング部', initial: '高', bg: '#EFE8F7', fg: '#5B3A8C' }
+    };
+    var chDefs = [
+      { id: 'all', name: '全体', desc: '学びのことなら何でも。雑談も歓迎', members: '86人', badge: '3' },
+      { id: 'aws', name: 'AWS認定', desc: 'AWS認定をめざす人の部屋', members: '14人', badge: '5' },
+      { id: 'ai', name: '生成AI', desc: '生成AI 業務活用グループ', members: '23人', badge: '' },
+      { id: 'ap', name: '応用情報', desc: '応用情報技術者試験 春期合格をめざす会', members: '9人', badge: '1' }
+    ];
+    var ch = s.channel || 'all';
+    var chMsgs = {
+      all: [
+        { id: 'm1', type: 'event', text: '佐藤 花子さんが AWS認定の模擬試験で初めて80点を超えました！', time: '9:12', reacts: [['おめでとう', 14], ['すごい', 6]] },
+        { id: 'm2', type: 'text', who: 'suzuki', time: '9:30', text: 'おめでとうございます！自分も今週から模擬試験に入ります。負けてられない', reacts: [['応援', 3], ['わかる', 2]] },
+        { id: 'm3', type: 'learn', who: 'tanaka', time: '10:05', course: 'Excel ピボットテーブル入門', learn: '集計表は、元データを1行1件にそろえるのが先', use: '月次の勤怠集計が半分の時間で作れた', reacts: [['なるほど', 9], ['応援', 5]], replies: 2 },
+        { id: 'm4', type: 'text', who: 'takahashi', time: '11:40', text: '今夜18時からオープンスペースでもくもく会やります。飛び入り歓迎です！', reacts: [['行きます', 4]] },
+        { id: 'm5', type: 'me', time: '12:02', text: '行きます！ネットワークの章で詰まっているので相談させてください', reacts: [['待ってます', 2]] },
+        { id: 'm6', type: 'text', who: 'sato', time: '12:10', text: 'ネットワークは図に描くと一気にわかりますよ。私のノート持っていきます', reacts: [['ありがたい', 3]], replies: 1 }
+      ],
+      aws: [
+        { id: 'a1m', type: 'text', who: 'sato', time: '8:45', text: '模擬試験2回目、78点→82点！苦手だったセキュリティが伸びました', reacts: [['おめでとう', 7]] },
+        { id: 'a2m', type: 'learn', who: 'takahashi', time: '9:20', course: 'AWS認定 ソリューションアーキテクト対策', learn: '冗長構成は「何が止まったら困るか」から考える', use: '提案時の構成図の説明に使える', reacts: [['なるほど', 6]] },
+        { id: 'a3m', type: 'me', time: '12:30', text: '講座の一周目、やっと25%まで来ました。今週中に半分まで進めます', reacts: [['応援', 4]] }
+      ],
+      ai: [
+        { id: 'i1m', type: 'event', text: '生成AI 業務活用グループ：今週の範囲（セクション3〜4）を全員が開始しました', time: '9:00', reacts: [['いいね', 8]] },
+        { id: 'i2m', type: 'learn', who: 'suzuki', time: '10:40', course: '生成AIを使った業務効率化 入門', learn: '指示文は「役割・目的・出力形式」の3点を書くだけで精度が上がる', use: '議事録の要約と宿題の洗い出し', reacts: [['なるほど', 11], ['真似します', 4]], replies: 3 }
+      ],
+      ap: [
+        { id: 'p1m', type: 'text', who: 'suzuki', time: '昨日', text: '1月スタートの会、あと4人募集中です。前回不合格だった私の反省点も全部共有します', reacts: [['参加したい', 3]] }
+      ]
+    };
+    var typingBy = { all: '鈴木さんが入力中…', aws: '佐藤さんが入力中…', ai: '田中さんが入力中…', ap: '' };
+    function avatarStyle(p) { return 'width: 40px; height: 40px; flex: 0 0 40px; border-radius: 50%; background: ' + p.bg + '; color: ' + p.fg + '; font-weight: 700; display: flex; align-items: center; justify-content: center;'; }
+    var list = (chMsgs[ch] || []).concat(sent[ch] || []);
+    var messages = list.map(function (m) {
+      var p = m.who ? people[m.who] : null;
+      return {
+        isEvent: m.type === 'event', isMe: m.type === 'me', isOther: m.type === 'text' || m.type === 'learn',
+        isLearn: m.type === 'learn', isPlain: m.type === 'text',
+        name: p ? p.name : '', dept: p ? p.dept : '', initial: p ? p.initial : '', avatar: p ? avatarStyle(p) : '',
+        time: m.time, text: m.text || '', course: m.course || '', learn: m.learn || '', use: m.use || '',
+        hasReplies: !!m.replies, replies: m.replies || 0,
+        reacts: (m.reacts || []).map(function (r, i) {
+          var key = m.id + '-' + i;
+          var on = !!reacted[key];
+          return {
+            label: r[0] + ' ' + (r[1] + (on ? 1 : 0)),
+            style: 'min-height: 32px; padding: 0 12px; border-radius: 999px; font-size: 13px; cursor: pointer; ' + (on ? 'background: #FBEFE4; color: #8A4108; border: 1px solid #E7A877; font-weight: 700;' : 'background: #FFFFFF; color: #3E4753; border: 1px solid #D6DCE4;'),
+            toggle: function () { var nr = Object.assign({}, reacted); nr[key] = !on; set({ reacted: nr }); }
+          };
+        })
+      };
+    });
+    var chDef = chDefs.filter(function (c) { return c.id === ch; })[0] || chDefs[0];
+    var channels = chDefs.map(function (c) {
+      var on = c.id === ch;
+      return {
+        name: c.name, badge: on ? '' : c.badge,
+        badgeStyle: (on || !c.badge) ? 'display: none;' : 'font-size: 11px; font-weight: 700; min-width: 20px; height: 20px; border-radius: 999px; background: #B4530A; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; padding: 0 6px;',
+        style: 'display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: 8px; cursor: pointer; font-size: 14px; text-align: left; ' + (on ? 'background: #E8F0FA; color: #164A84; font-weight: 700;' : 'background: transparent; color: #1B2430;'),
+        pick: function () { set({ channel: c.id, draft: '' }); }
+      };
+    });
+    var latest = chMsgs.all.filter(function (m) { return m.type === 'text' || m.type === 'learn'; }).slice(0, 3).map(function (m) {
+      var p = people[m.who];
+      return { name: p.name, initial: p.initial, avatar: 'width: 36px; height: 36px; flex: 0 0 36px; border-radius: 50%; background: ' + p.bg + '; color: ' + p.fg + '; font-weight: 700; display: flex; align-items: center; justify-content: center;', time: m.time, text: m.type === 'learn' ? '今日の学び：' + m.learn : m.text };
+    });
+
+    // 合格アーカイブ
+    var passTag = 'align-self: flex-start; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: #E7F4EC; color: #1E5E37;';
+    var failTag = 'align-self: flex-start; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: #FBEFE4; color: #8A4108;';
+    var mainRole = 'font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: #1D5FA8; color: #FFFFFF;';
+    var subRole = 'font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: #EEF0F3; color: #3E4753;';
+    var baseArc = [
+      { id: 'a1', tag: '合格', title: 'AWS認定 ソリューションアーキテクト アソシエイト 合格記', name: '佐藤 花子', role: 'クラウド推進部・入社3年目', bg: '#E8F0FA', fg: '#164A84',
+        intro: '文系出身で、入社まではクラウドに触れたこともありませんでした。お客様との打ち合わせで構成の話についていけず悔しかったのがきっかけです。通勤時間を使って、無理なく続けました。',
+        span: '約3か月半', hours: '約92時間', daily: '約55分',
+        courses: [
+          { role: 'メイン', title: 'AWS認定ソリューションアーキテクト アソシエイト試験対策講座', time: '約30時間', stars: '★★★★★', comment: '図解が多く、初心者でも全体像がつかめる。まずはこれを一周' },
+          { role: '補助', title: 'AWS認定 模擬試験問題集（6回分）', time: '約18時間', stars: '★★★★☆', comment: '本番に近い難易度。間違えた問題の解説が丁寧' },
+          { role: '補助', title: 'ゼロから学ぶネットワーク基礎', time: '約6時間', stars: '★★★★☆', comment: 'ネットワークが苦手な人は先にこれを見ると楽になる' }
+        ],
+        tip: '最初の2週間で講座を一周し、細部は模擬試験で間違えたところだけ戻ると効率的でした。',
+        steps: [{ when: '1か月目', what: 'メイン講座を一周（平日は通勤中にスマホで30分）・約30時間' }, { when: '2か月目', what: '苦手分野（ネットワーク・セキュリティ）を補助講座で復習・約28時間' }, { when: '3か月目', what: '模擬試験を3回。間違えた問題の解説だけノートにまとめる・約24時間' }, { when: '最後の2週間', what: '学習グループで最終確認会 → 受験・合格・約10時間' }] },
+      { id: 'a2', tag: '失敗から合格', title: '応用情報技術者試験 1回目は不合格、2回目で合格', name: '鈴木 一郎', role: 'コンサルティング部・中途入社2年目', bg: '#FBEFE4', fg: '#8A4108',
+        intro: '営業から転職してきたコンサルタントです。1回目は独学で午後問題の対策が間に合わず不合格。2回目は仲間を集めて、毎週の範囲を決めて進めました。',
+        span: '1回目3か月＋2回目4か月', hours: '約150時間', daily: '約45分',
+        courses: [
+          { role: 'メイン', title: '応用情報技術者試験 対策講座', time: '約40時間', stars: '★★★★☆', comment: '範囲が広い試験の全体像を短時間でつかめる' },
+          { role: '補助', title: '午後問題 解き方トレーニング', time: '約25時間', stars: '★★★★★', comment: '2回目の決め手。解く順番と時間配分が身についた' }
+        ],
+        tip: '1回目は一人で進めて午後問題の演習が後回しに。2回目は仲間と毎週の範囲を決めたことで最後まで続きました。',
+        steps: [{ when: '1回目', what: '午前対策ばかりで、午後問題の演習不足により不合格' }, { when: '2回目 1か月目', what: '自由グループを立ち上げ、毎週の範囲を共有' }, { when: '2〜3か月目', what: '午後問題を毎週2問ずつ解き、集まりで解き方を説明し合う' }, { when: '4か月目', what: '過去問を時間を計って3回 → 合格' }] },
+      { id: 'a3', tag: '合格', title: 'ServiceNow認定システム管理者 合格記', name: '高橋 健', role: 'エンジニアリング部・入社5年目', bg: '#EFE8F7', fg: '#5B3A8C',
+        intro: '導入案件のリーダーになるにあたり、基礎を体系的に固めたくて受験しました。講座で見た設定を、検証環境で必ず手を動かして確認するようにしていました。',
+        span: '6週間', hours: '約45時間', daily: '約1時間',
+        courses: [
+          { role: 'メイン', title: 'ServiceNow認定システム管理者 試験対策講座', time: '約24時間', stars: '★★★★★', comment: '試験範囲がきれいに整理されている。ハンズオンも充実' },
+          { role: '補助', title: 'ServiceNow 模擬試験問題集', time: '約10時間', stars: '★★★★☆', comment: '出題のクセに慣れるのに役立った' }
+        ],
+        tip: '講座で学んだ設定を、検証環境で実際に手を動かして確かめると記憶に残りやすいです。',
+        steps: [{ when: '1〜2週目', what: 'メイン講座を一周し、用語を自分の言葉でまとめる' }, { when: '3〜4週目', what: '検証環境で設定を再現しながら復習' }, { when: '5週目', what: '模擬試験を2回、もくもく会で疑問点を相談' }, { when: '6週目', what: '受験・合格' }] }
+    ];
+    var arcId = s.arc || 'a1';
+    var archives = baseArc.map(function (a) {
+      var on = a.id === arcId;
+      return {
+        tag: a.tag, title: a.title, name: a.name + 'さん',
+        tagStyle: a.tag === '合格' ? passTag : failTag,
+        photo: 'width: 56px; height: 56px; flex: 0 0 56px; border-radius: 50%; background: ' + a.bg + '; color: ' + a.fg + '; display: flex; align-items: center; justify-content: center;',
+        cardStyle: 'display: flex; gap: 12px; align-items: center; text-align: left; width: 100%; padding: 14px; border-radius: 12px; cursor: pointer; font-size: 14px; color: #1B2430; ' + (on ? 'background: #FFFFFF; border: 2px solid #1D5FA8;' : 'background: #FFFFFF; border: 1px solid #E2E5EA;'),
+        pick: function () { set({ arc: a.id, copied: false }); }
+      };
+    });
+    var r0 = baseArc.filter(function (a) { return a.id === arcId; })[0];
+    var sel = {
+      tag: r0.tag, title: r0.title, name: r0.name + 'さん', role: r0.role, intro: r0.intro, span: r0.span, hours: r0.hours, daily: r0.daily, tip: r0.tip, steps: r0.steps,
+      tagStyle: r0.tag === '合格' ? passTag : failTag,
+      photoLarge: 'width: 120px; height: 120px; border-radius: 50%; background: ' + r0.bg + '; color: ' + r0.fg + '; display: flex; align-items: center; justify-content: center; border: 3px solid #FFFFFF; box-shadow: 0 0 0 1px #E2E5EA;',
+      courses: r0.courses.map(function (c) { return { role: c.role, title: c.title, time: c.time, stars: c.stars, comment: c.comment, roleStyle: c.role === 'メイン' ? mainRole : subRole }; })
+    };
+
+    return {
+      isHome: tab === 'home', isGoal: tab === 'goal', isGroups: tab === 'groups', isRooms: tab === 'rooms', isTimeline: tab === 'timeline', isArchive: tab === 'archive',
+      navHome: nav('home'), navGoal: nav('goal'), navGroups: nav('groups'), navRooms: nav('rooms'), navTimeline: nav('timeline'), navArchive: nav('archive'),
+      goHome: go('home'), goGoal: go('goal'), goGroups: go('groups'), goRooms: go('rooms'), goTimeline: go('timeline'), goArchive: go('archive'),
+
+      goalName: cert.name, cert: s.cert || 'c1', deadline: s.deadline || 'd2', deadlineLabel: dl.label, days: days, weeks: weeks,
+      totalLabel: fmtH(total), reqHours: req, weeklyLabel: fmtH(weekly) + '時間', judgeText: judgeText, judgeStyle: judgeStyle,
+      coverBar: 'width: ' + cover + '%; height: 8px; border-radius: 999px; background: ' + (enough ? '#2E8B57' : '#B4530A') + ';',
+      onCert: function (e) { set({ cert: e.target.value, goalSaved: false, aiShown: false }); },
+      onDeadline: function (e) { set({ deadline: e.target.value, goalSaved: false }); },
+      hourUp: function () { set({ weekly: Math.min(20, weekly + 0.5), goalSaved: false }); },
+      hourDown: function () { set({ weekly: Math.max(0.5, weekly - 0.5), goalSaved: false }); },
+      saveGoal: function () { set({ goalSaved: true }); }, goalSaved: !!s.goalSaved,
+      aiShown: aiShown, aiNot: !aiShown, aiBtnLabel: aiShown ? 'AIで選び直す' : 'おすすめ講座はこちら',
+      runAi: function () { set({ aiShown: true }); },
+      aiCourses: aiCourses, aiItems: aiItems, aiItemCount: aiItems.length, aiBasis: cert.basis,
+      ganttWeeks: ganttWeeks, gantt: gantt, planLate: planEnd > weeks, planEndLabel: wkLabel(planEnd - 1),
+      ganttWrap: 'min-width: ' + (230 + cols * 52) + 'px; display: flex; flex-direction: column; gap: 6px;',
+      ganttHead: gridCols + 'align-items: end;',
+      msRow: gridCols + 'align-items: center; min-height: 44px; border-top: 1px solid #EEF0F3;',
+      msBar: 'grid-column: ' + (weeks + 1) + ' / ' + (weeks + 2) + '; grid-row: 1; height: 28px; border-radius: 6px; background: #B4530A; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center;',
+
+      swLabel: swLabel, swBtnLabel: running ? '学習終了' : '学習開始', swToggle: swToggle,
+      swBtnStyle: 'min-height: 44px; border-radius: 8px; font-size: 15px; font-weight: 700; cursor: pointer; ' + (running ? 'background: #B4530A; color: #FFFFFF; border: 1px solid #B4530A;' : 'background: #FFFFFF; color: #1B2430; border: 1px solid #FFFFFF;'),
+      todayLabel: fmtMin(todayMin), weekLabel: fmtMin(weekMin), lastWeekLabel: fmtMin(lastWeekMin),
+      remainLabel: remainLabel, weekBar: 'width: ' + Math.min(100, Math.round(weekMin / goalMin * 100)) + '%; height: 8px; background: #1D5FA8; border-radius: 999px;',
+      diffLabel: diffLabel, homeLead: homeLead,
+
+      pillAll: pillStyle(f === 'all'), pillOfficial: pillStyle(f === 'official'), pillFree: pillStyle(f === 'free'),
+      fAll: function () { set({ filter: 'all' }); }, fOfficial: function () { set({ filter: 'official' }); }, fFree: function () { set({ filter: 'free' }); },
+      groups: groups, myGroups: myGroups, noGroups: myGroups.length === 0,
+      week: week, latest: latest,
+
+      rooms: rooms, hasSlot: !!s.slot && !s.reserved, slotText: slotText,
+      reserve: function () { set({ reserved: slotText + ' を予約しました（サンプル）' }); },
+      hasReserved: !!s.reserved, reservedMsg: s.reserved || '',
+
+      channels: channels, chName: chDef.name, chDesc: chDef.desc, chMembers: chDef.members + 'が参加', messages: messages, typing: typingBy[ch] || 'みんな学習中…',
+      draft: s.draft || '',
+      onDraft: function (e) { set({ draft: e.target.value }); },
+      tplLearn: function () { set({ draft: '【講座】　【一番の学び】　【使い道】' }); },
+      tplHelp: function () { set({ draft: 'ここで詰まっています：' }); },
+      tplDone: function () { set({ draft: '今日はここまで完了！' }); },
+      send: function () {
+        var t = (s.draft || '').trim();
+        if (!t) return;
+        var ns = Object.assign({}, sent);
+        ns[ch] = (ns[ch] || []).concat([{ id: 'sent-' + ch + '-' + (ns[ch] || []).length, type: 'me', time: '今', text: t, reacts: [] }]);
+        set({ sent: ns, draft: '' });
+      },
+
+      archives: archives, sel: sel,
+      copyPlan: function () { set({ copied: true }); }, copied: !!s.copied
+    };
+  }
+}
+</script>
+</body>
+</html>
