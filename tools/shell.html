@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>まなびプラス（社内版）画面サンプル</title>
+<meta name="description" content="Udemy Business の学習を続けるための社内向け学習管理アプリ「まなびプラス」の画面サンプル（デモ）">
+%%HELMET%%
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+%%BODY%%
+</template>
+<noscript>このページを表示するには JavaScript を有効にしてください。</noscript>
+<script>
+// まなびプラス 画面サンプル用の小さな描画エンジン（project/Main.dc.html をそのまま動かすためのもの）
+var __schedule = function () {};
+class DCLogic {
+  constructor(props) { this.props = props || {}; this.state = {}; }
+  setState(o) { var n = typeof o === 'function' ? o(this.state) : o; this.state = Object.assign({}, this.state, n); __schedule(); }
+  forceUpdate() { __schedule(); }
+}
+var DC = (function () {
+  var WHOLE = /^\s*\{\{([^}]*)\}\}\s*$/;
+  var HOLE = /\{\{([^}]*)\}\}/g;
+  function lookup(scope, expr) {
+    expr = expr.trim();
+    if (expr === 'true') return true;
+    if (expr === 'false') return false;
+    if (expr === 'null') return null;
+    if (/^-?\d+(\.\d+)?$/.test(expr)) return +expr;
+    if (/^'.*'$/.test(expr)) return expr.slice(1, -1);
+    var parts = expr.split('.');
+    var v = scope[parts[0]];
+    for (var i = 1; i < parts.length; i++) { if (v == null) return undefined; v = v[parts[i]]; }
+    return v;
+  }
+  function interp(str, scope) {
+    return str.replace(HOLE, function (_, e) { var v = lookup(scope, e); return v == null ? '' : String(v); });
+  }
+  function wholeExpr(n, attr) { var m = WHOLE.exec(n.getAttribute(attr) || ''); return m ? m[1] : ''; }
+  function renderChildren(parent, out, scope) {
+    for (var c = parent.firstChild; c; c = c.nextSibling) renderNode(c, out, scope);
+  }
+  function renderNode(n, out, scope) {
+    if (n.nodeType === 3) {
+      var t = n.nodeValue;
+      out.appendChild(document.createTextNode(t.indexOf('{{') < 0 ? t : interp(t, scope)));
+      return;
+    }
+    if (n.nodeType !== 1) return;
+    var tag = n.localName;
+    if (tag === 'sc-if') { if (lookup(scope, wholeExpr(n, 'value'))) renderChildren(n, out, scope); return; }
+    if (tag === 'sc-for') {
+      var list = lookup(scope, wholeExpr(n, 'list')) || [];
+      var as = n.getAttribute('as') || 'item';
+      for (var i = 0; i < list.length; i++) { var s = Object.create(scope); s[as] = list[i]; s.$index = i; renderChildren(n, out, s); }
+      return;
+    }
+    var el = n.cloneNode(false);
+    var value;
+    var attrs = Array.prototype.slice.call(n.attributes);
+    for (var j = 0; j < attrs.length; j++) {
+      var name = attrs[j].name, val = attrs[j].value;
+      if (name.indexOf('hint-') === 0) { el.removeAttribute(name); continue; }
+      var m = WHOLE.exec(val);
+      if (name.slice(0, 2) === 'on') {
+        el.removeAttribute(name);
+        var fn = m ? lookup(scope, m[1]) : null;
+        if (typeof fn === 'function') {
+          var ev = name.slice(2);
+          var type = (n.getAttribute('type') || '').toLowerCase();
+          if (ev === 'change' && ((tag === 'input' && type !== 'checkbox' && type !== 'radio') || tag === 'textarea')) ev = 'input';
+          el.addEventListener(ev, fn);
+        }
+        continue;
+      }
+      if (val.indexOf('{{') < 0) continue;
+      var v = m ? lookup(scope, m[1]) : interp(val, scope);
+      if (name === 'value') { value = v == null ? '' : String(v); el.removeAttribute(name); continue; }
+      if (v === false || v == null) { el.removeAttribute(name); continue; }
+      if (v === true) { el.setAttribute(name, ''); continue; }
+      el.setAttribute(name, String(v));
+    }
+    renderChildren(n, el, scope);
+    if (value !== undefined) { el.value = value; if (tag === 'input') el.setAttribute('value', value); }
+    out.appendChild(el);
+  }
+  function boot(Component) {
+    var root = document.getElementById('app');
+    var tpl = document.getElementById('tpl').content;
+    var inst = new Component({});
+    if (!inst.props) inst.props = {};
+    var pending = false;
+    function draw() {
+      pending = false;
+      var ae = document.activeElement, id = ae && ae.id, ss = null, se = null;
+      try { ss = ae.selectionStart; se = ae.selectionEnd; } catch (e) { }
+      var scrolls = [];
+      root.querySelectorAll('div').forEach(function (e, i) { if (e.scrollTop > 0) scrolls.push([i, e.scrollTop]); });
+      var frag = document.createDocumentFragment();
+      renderChildren(tpl, frag, inst.renderVals());
+      root.replaceChildren(frag);
+      if (scrolls.length) {
+        var divs = root.querySelectorAll('div');
+        scrolls.forEach(function (p) { if (divs[p[0]]) divs[p[0]].scrollTop = p[1]; });
+      }
+      if (id) {
+        var ne = document.getElementById(id);
+        if (ne) { ne.focus({ preventScroll: true }); try { if (ss != null) ne.setSelectionRange(ss, se); } catch (e) { } }
+      }
+    }
+    __schedule = function () { if (!pending) { pending = true; setTimeout(draw, 0); } };
+    draw();
+    if (inst.componentDidMount) inst.componentDidMount();
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href="#"]');
+    if (a) e.preventDefault();
+  });
+  return { boot: boot };
+})();
+</script>
+<script>
+%%LOGIC%%
+</script>
+<script>DC.boot(Component);</script>
+</body>
+</html>

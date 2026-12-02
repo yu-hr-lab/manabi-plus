@@ -1,5 +1,7 @@
 # まなびプラス（社内版）画面サンプル
 
+**▶ 画面サンプルを開く：https://yu-hr-lab.github.io/manabi-plus/**
+
 Udemy Business の学習を「続ける」ための社内向け学習管理アプリの試作画面です（試作中／2027年春リリース予定）。
 表示内容はすべてサンプルデータです。
 
@@ -25,10 +27,20 @@ Udemy Business の学習を「続ける」ための社内向け学習管理ア�
 - `project/Main.dc.html` … 画面本体（Claude の Design キャンバス形式）
 - `project/canvas.json` … キャンバスの配置情報
 
-`Main.dc.html` はキャンバスの実行環境（`support.js`）の上で動く形式のため、このファイル単体をブラウザで開いても動きません。
-動く画面は claude.ai のキャンバスで確認できます。
+- `docs/index.html` … 公開用の単体ページ（GitHub Pages で配信）。`Main.dc.html` から自動で作ります
+- `tools/build.ps1` … `docs/index.html` を作り直すスクリプト
+- `tools/shell.html` … 単体ページの土台（小さな描画エンジン入り）
+- `tools/serve.ps1` … 手元で確認するための簡易サーバー（http://localhost:8765/）
+
+`Main.dc.html` を直したら、次のコマンドで公開用ページを作り直してから push します。
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\build.ps1
+```
 
 ## 更新履歴
+
+- 2026-12-02 GitHub Pages 用の単体ページ（docs/index.html）を追加
 
 - 2026-12-02 講座選定をAIを使わない固定表示であることを画面とREADMEに明記
 
